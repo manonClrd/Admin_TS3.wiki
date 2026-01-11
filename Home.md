@@ -7,28 +7,19 @@ Welcome to the Admin_TS2 wiki!
 
 ## 1. Bug Report
 
+L'entreprise Woodytoys vous contacte car son serveur web semble capricieux depuis la dernière maintenance, effectuée à nouveau par le même stagiaire que précédemment.  Le serveur gère toujours deux sites : le site www.woodytoys.lab et le site blog.woodytoys.lab.  
+
+Aujourd'hui, le site http://www.woodytoys.lab refuse de s'afficher.  Par contre, la page d'accueil est bel et bien accessible via http://www.woodytoys.lab/index.html.  Le blog, quant à lui, ne semble pas touché par la même bizarrerie.  
+
 
 Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
 
-* Démarrer le logiciel GNS3 la VM fournie, en s'assurant que cette * dernière dispose d'une connectivité Internet.
-* Démarrer les deux postes clients et les deux serveurs.
+* Démarrer le logiciel GNS3 la VM fournie, en s'assurant que cette dernière dispose d'une connectivité Internet.
+* Démarrer l'ensemble des machines.
 * Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/.
 * Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.
-* Sur le serveur WEB : Lorsqu’on charge un module, un lien symbolique est créé depuis le répertoire /etc/apache2/mods-enabled vers le 
-   répertoire/etc/apache2/mods-available.  
-   Dans ce répertoire, vous devriez voir apparaitre les fichiers suivants, signe que les modules correspondants sont activés :
-    >  * mpm_prefork.load
-    >  * authz_core.load
-    >  * dir.load 
-
-   Si le répertoire mods-enabled et sites-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver:
-      > * mkdir /etc/apache2/mods-enabled
-      > * mkdir /etc/apache2/sites-enabled
-      > * a2enmod mpm_prefork
-      > * a2enmod authz_core
-      > * a2enmod mime
-      > * a2enmod dir
-
+* Sur le SOA : lancer la commande "named -g" dans le répertoire /etc/bind/.
+* Sur le serveur WEB :  exécuter le script repair-config.sh qui se trouve dans /etc/apache2 avec la commande /etc/apache2/repair-config.sh. Ensuite, démarrez apache avec la commande apache2ctl start.
 
 Voici le schéma représentant l'infrastructure analysée, avec son adressage IP :
 
@@ -36,13 +27,15 @@ Voici le schéma représentant l'infrastructure analysée, avec son adressage IP
 
 
 
-* Pour mettre en évidence le bug, on inscrit la commande: links http://www.woodytoys.lab/index.html
+* Pour mettre en évidence le bug, on inscrit la commande: links http://www.woodytoys.lab & links http://blog.woodytoys.lab
 
-<img width="409" height="287" alt="image" src="https://github.com/user-attachments/assets/739b5551-34d5-4e9a-8de2-2c64f98d0c2b" />
+<img width="408" height="288" alt="image" src="https://github.com/user-attachments/assets/2900a1a0-a96b-4ccd-8976-b7cfdd494845" />
 
+--> on recoit un code erreur.
 
---> nous atterrissons sur la page d'accueil par défaut qui est celle du site et non du blog.
+<img width="400" height="278" alt="image" src="https://github.com/user-attachments/assets/acb71a5a-0b10-435e-92b3-cd1f13d6cb54" />
 
+--> on arrive bien sur la page du blog.
 
 ## 2. Collecte des symptômes 
 Nous avons vérifié plusieurs points, étape par étape :
@@ -70,7 +63,6 @@ on a aussi fait une capture wireshark de la commande:
 
 <img width="682" height="377" alt="image" src="https://github.com/user-attachments/assets/91ae5c8d-90ff-4b3d-99af-04e35fbbbebf" />
 
---> HTML = http://www.w3.org/1999/xhtml
 
 ### 3.Est ce qu'on sait faire la même chose pour contacter blog.woodytoys.lab?
 
@@ -86,12 +78,10 @@ On a aussi fait une capture wireshark de la commande:
 
 <img width="684" height="389" alt="image" src="https://github.com/user-attachments/assets/988a3965-4e50-4d51-96f8-c810b7f0b926" />
 
---> HTML = http://www.w3.org/1999/xhtml, ça nous montre qu'on arrive sur la même page.
-
 ### 4. Sait on joindre www.woodytoys.lab?
 --> commande: "nslookup www.woodytoys.lab"
 
-<img width="251" height="101" alt="image" src="https://github.com/user-attachments/assets/9cc6a0b7-3efa-4388-be0f-c2fa9069a0b3" />
+<img width="260" height="97" alt="image" src="https://github.com/user-attachments/assets/b84f0a01-f1af-4d72-903e-2f1f720f5e2c" />
 
 --> le resolveur trouve bien www.woodytoys.lab.
 
@@ -108,32 +98,20 @@ On a aussi fait une capture wireshark de la commande:
 
 <img width="413" height="296" alt="image" src="https://github.com/user-attachments/assets/a42e12fd-352f-4f22-b8f8-48b57f79b134" />
 
---> dans --> dans le fichier index.html du site www:
+--> dans le fichier index.html du site www:
 
 <img width="399" height="284" alt="image" src="https://github.com/user-attachments/assets/ed0a1a7e-1f83-419b-a5aa-f61babc071e5" />
 
 ### 6. on regarde la configuration du VirtualHost.
 --> /etc/apache2# apache2ctl -S
 
-<img width="337" height="152" alt="image" src="https://github.com/user-attachments/assets/0f5a2450-70a7-48ea-a0da-7eeada15c27e" />
+<img width="409" height="230" alt="image" src="https://github.com/user-attachments/assets/03cb33bc-5930-40a6-a8a6-7e64d90a94ba" />
 
---> on a pas de VirtuelHost 
+-->  notre VirtualHost est bien configuré
 
 ## 3. Identification et description du problème 
 
-Notre VirtualHost n'est pas configuré et le HTTP écoutant sur le port 80 ne va pas voir sur le port 8000. Il renvoie donc par défaut le site WWW/woodytoys.lab.
+
 
 ## 4.Proposition de solution
 
-On doit activer le VirtualHost grâce à la commande : a2ensite
-
-* a2ensite www-woodytoys-lab 
-* a2ensite blog-woodytoys-lab
-
-Il ne faut pas oublier de reload le service apache2 après les commandes : service apache2 reload
-
-Lorsqu'on refait "apache2ctl -S", on voit maintenant les VirtualHost.
-
-<img width="410" height="197" alt="image" src="https://github.com/user-attachments/assets/9dfd100c-e369-40f4-8beb-dc6086ec4c7f" />
-
-De plus, on modifie le port de blog.woodytoys.lab en 80.
