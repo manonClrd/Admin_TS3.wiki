@@ -34,9 +34,12 @@ Voici le schéma représentant l'infrastructure analysée, avec son adressage IP
 
 
 
-* Pour mettre en évidence le bug, ????
+* Pour mettre en évidence le bug, on inscrit la commande: links http://www.woodytoys.lab/index.html
 
---> nous obtenons effectivement une erreur.
+<img width="409" height="287" alt="image" src="https://github.com/user-attachments/assets/739b5551-34d5-4e9a-8de2-2c64f98d0c2b" />
+
+
+--> nous atterrissons sur la page d'accueil par défaut qui est celle du site et non du blog.
 
 
 ## 2. Collecte des symptômes 
