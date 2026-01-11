@@ -121,7 +121,7 @@ On a aussi fait une capture wireshark de la commande:
 
 ## 3. Identification et description du problème 
 
-Notre VirtualHost n'est pas configuré.
+Notre VirtualHost n'est pas configuré et le HTTP écoutant sur le port 80 ne va pas voir sur le port 8000. Il renvoie donc par défaut le site WWW/woodytoys.lab.
 
 ## 4.Proposition de solution
 
@@ -135,3 +135,5 @@ Il ne faut pas oublier de reload le service apache2 après les commandes : servi
 Lorsqu'on refait "apache2ctl -S", on voit maintenant les VirtualHost.
 
 <img width="410" height="197" alt="image" src="https://github.com/user-attachments/assets/9dfd100c-e369-40f4-8beb-dc6086ec4c7f" />
+
+De plus, on modifie le port de blog.woodytoys.lab en 80.
