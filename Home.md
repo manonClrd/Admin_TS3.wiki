@@ -52,30 +52,46 @@ Nous avons vérifié plusieurs points, étape par étape :
 
 --> ça fonctionne, on en conclue que la connectivité n'est pas le problème.
 
+<img width="379" height="142" alt="image" src="https://github.com/user-attachments/assets/e7927f31-8502-4381-bd2d-4e66ba374889" />
+
 ### 2. on vérifie que la résolution DNS est fonctionnelle:
---> commande: ping google.com
+--> commande: ping WWW.woodytoys.lab
 
-<img width="419" height="176" alt="image" src="https://github.com/user-attachments/assets/230be0a4-f554-4d6f-a705-9204973eb647" />
-
---> le DNS est fonctionnel, il n'est par conséquent pas le problème lors de l'envoie de mail.
-
-### 3.Est ce que le SMTP fonctionne?
-Pour le savoir, on vérifie si on arrive a joindre le serveur mail sans avoir besoin de résolution DNS
---> commande "telnet 192.168.0.5 25"
-
-<img width="244" height="59" alt="image" src="https://github.com/user-attachments/assets/3fa494f6-1bd9-40dd-b464-0bc65b803f62" />
+<img width="396" height="287" alt="image" src="https://github.com/user-attachments/assets/b5ee9f7f-a991-4f16-8684-640349c0531a" />
 
 
-### 4. Sait on joindre mail.woodytoys.lab?
---> commande: "nslookup mail.woodytoys.lab"
+--> le DNS est fonctionnel, il n'est par conséquent pas le problème.
 
-<img width="269" height="95" alt="image" src="https://github.com/user-attachments/assets/7f1f6d99-534c-4b1d-bbea-81d173f69df3" />
+on a aussi fait une capture wireshark de la commande:
 
---> le resolveur ne trouve pas mail.woodytoys.lab.
+<img width="928" height="514" alt="image" src="https://github.com/user-attachments/assets/7c40466a-6e21-43d0-a1b5-299e171dcb9a" />
 
-la trace wireshark ici nous le montre aussi:
+<img width="682" height="377" alt="image" src="https://github.com/user-attachments/assets/91ae5c8d-90ff-4b3d-99af-04e35fbbbebf" />
 
-<img width="554" height="265" alt="image" src="https://github.com/user-attachments/assets/d28c658e-06d0-4ffc-a3d4-e2eddbd4cd83" />
+--> HTML = http://www.w3.org/1999/xhtml
+
+### 3.Est ce qu'on sait faire la même chose pour contacter blog.woodytoys.lab?
+
+--> commande: ping blog.woodytoys.lab
+
+<img width="404" height="142" alt="image" src="https://github.com/user-attachments/assets/20353f5e-abc6-4e40-8a60-05df79b19d74" />
+
+--> cela fonctionne aussi.
+
+On a aussi fait une capture wireshark de la commande:
+
+<img width="926" height="506" alt="image" src="https://github.com/user-attachments/assets/6448f810-3459-472c-9902-e82003d5a0d6" />
+
+<img width="684" height="389" alt="image" src="https://github.com/user-attachments/assets/988a3965-4e50-4d51-96f8-c810b7f0b926" />
+
+--> HTML = http://www.w3.org/1999/xhtml, ça nous montre qu'on arrive sur la même page.
+
+### 4. Sait on joindre www.woodytoys.lab?
+--> commande: "nslookup www.woodytoys.lab"
+
+<img width="251" height="101" alt="image" src="https://github.com/user-attachments/assets/9cc6a0b7-3efa-4388-be0f-c2fa9069a0b3" />
+
+--> le resolveur trouve bien www.woodytoys.lab.
 
 
 ## 3. Identification et description du problème 
