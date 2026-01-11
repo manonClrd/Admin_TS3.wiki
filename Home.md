@@ -20,7 +20,7 @@ Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
     >  * mpm_prefork.load
     >  * authz_core.load
     >  * dir.load 
-   Si le répertoire mods-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver.
+   Si le répertoire mods-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver:
       > * mkdir /etc/apache2/mods-enabled
       > * a2enmod mpm_prefork
       > * a2enmod authz_core
