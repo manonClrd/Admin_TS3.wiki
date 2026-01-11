@@ -20,11 +20,13 @@ Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
     >  * mpm_prefork.load
     >  * authz_core.load
     >  * dir.load 
-   Si le répertoire mods-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver:
+
+   Si le répertoire mods-enabled et sites-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver:
       > * mkdir /etc/apache2/mods-enabled
+      > * mkdir /etc/apache2/sites-enabled
       > * a2enmod mpm_prefork
       > * a2enmod authz_core
-      > * a2enmod authz_core
+      > * a2enmod mime
       > * a2enmod dir
 
 
@@ -93,8 +95,43 @@ On a aussi fait une capture wireshark de la commande:
 
 --> le resolveur trouve bien www.woodytoys.lab.
 
+### 5. Vérification des log.
+--> on regarde sur notre serveur web si on a bien un répertoire pour chaque site (www & blog) dans /var/log/apache2.
+
+<img width="331" height="25" alt="image" src="https://github.com/user-attachments/assets/2931fe3a-5385-4ef1-be70-08d62d8abaef" />
+
+--> idem pour les fichiers HTML dans le répertoire /var/www/html 
+
+<img width="164" height="33" alt="image" src="https://github.com/user-attachments/assets/9ba84ea9-8607-4fdf-91ad-72a7e7a95d64" />
+
+--> dans le fichier index.html du blog:
+
+<img width="413" height="296" alt="image" src="https://github.com/user-attachments/assets/a42e12fd-352f-4f22-b8f8-48b57f79b134" />
+
+--> dans --> dans le fichier index.html du site www:
+
+<img width="399" height="284" alt="image" src="https://github.com/user-attachments/assets/ed0a1a7e-1f83-419b-a5aa-f61babc071e5" />
+
+### 6. on regarde la configuration du VirtualHost.
+--> /etc/apache2# apache2ctl -S
+
+<img width="337" height="152" alt="image" src="https://github.com/user-attachments/assets/0f5a2450-70a7-48ea-a0da-7eeada15c27e" />
+
+--> on a pas de VirtuelHost 
 
 ## 3. Identification et description du problème 
 
+Notre VirtualHost n'est pas configuré.
+
 ## 4.Proposition de solution
 
+On doit activer le VirtualHost grâce à la commande : a2ensite
+
+* a2ensite www-woodytoys-lab 
+* a2ensite blog-woodytoys-lab
+
+Il ne faut pas oublier de reload le service apache2 après les commandes : service apache2 reload
+
+Lorsqu'on refait "apache2ctl -S", on voit maintenant les VirtualHost.
+
+<img width="410" height="197" alt="image" src="https://github.com/user-attachments/assets/9dfd100c-e369-40f4-8beb-dc6086ec4c7f" />
