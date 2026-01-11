@@ -14,16 +14,26 @@ Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
 * Démarrer les deux postes clients et les deux serveurs.
 * Sur le serveur DHCP : lancer la commande "dhcpd -d" dans le répertoire /etc/dhcp/.
 * Sur le résolveur DNS : lancer la commande "named -g" dans le répertoire /etc/bind/.
-* Sur le serveur Mail: lancer les commandes "postfix start" et "dovecot".
+* Sur le serveur WEB : Lorsqu’on charge un module, un lien symbolique est créé depuis le répertoire /etc/apache2/mods-enabled vers le 
+   répertoire/etc/apache2/mods-available.  
+   Dans ce répertoire, vous devriez voir apparaitre les fichiers suivants, signe que les modules correspondants sont activés :
+     mpm_prefork.load
+     authz_core.load
+     dir.load 
+   Si le répertoire mods-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver.
+     mkdir /etc/apache2/mods-enabled
+     a2enmod mpm_prefork
+     a2enmod authz_core
+     a2enmod dir
+
 
 Voici le schéma représentant l'infrastructure analysée, avec son adressage IP :
 
-<img width="443" height="355" alt="image" src="https://github.com/user-attachments/assets/d730997d-4372-4581-9772-799470aa4dfc" />
+<img width="501" height="365" alt="image" src="https://github.com/user-attachments/assets/8fb19ab0-3d25-46d7-9173-0cac4b2eecd4" />
 
 
-* Pour mettre en évidence le bug, ouvrir une console sur le poste atelier et envoyer un mail avec la commande : "telnet mail.woodytoys.lab 25"
 
-<img width="420" height="38" alt="image" src="https://github.com/user-attachments/assets/d0abbd31-9331-4b81-ab30-4b482cad50a9" />
+* Pour mettre en évidence le bug, ????
 
 --> nous obtenons effectivement une erreur.
 
