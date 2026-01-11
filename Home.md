@@ -17,14 +17,14 @@ Le bug est reproductible en utilisant la simulation GNS3 fournie. Pour cela :
 * Sur le serveur WEB : Lorsqu’on charge un module, un lien symbolique est créé depuis le répertoire /etc/apache2/mods-enabled vers le 
    répertoire/etc/apache2/mods-available.  
    Dans ce répertoire, vous devriez voir apparaitre les fichiers suivants, signe que les modules correspondants sont activés :
-     mpm_prefork.load
-     authz_core.load
-     dir.load 
+     * mpm_prefork.load
+     * authz_core.load
+     * dir.load 
    Si le répertoire mods-enabled ou ces fichiers ne sont pas présents, voici la procédure pour les réactiver.
-     mkdir /etc/apache2/mods-enabled
-     a2enmod mpm_prefork
-     a2enmod authz_core
-     a2enmod dir
+     * mkdir /etc/apache2/mods-enabled
+     * a2enmod mpm_prefork
+     * a2enmod authz_core
+     * a2enmod dir
 
 
 Voici le schéma représentant l'infrastructure analysée, avec son adressage IP :
