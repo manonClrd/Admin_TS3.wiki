@@ -31,6 +31,9 @@ Voici le schéma représentant l'infrastructure analysée, avec son adressage IP
 
 <img width="408" height="288" alt="image" src="https://github.com/user-attachments/assets/2900a1a0-a96b-4ccd-8976-b7cfdd494845" />
 
+<img width="948" height="505" alt="image" src="https://github.com/user-attachments/assets/e7e70e6a-1b5b-4413-b442-04144a7c3b03" />
+
+
 --> on recoit un code erreur.
 
 <img width="400" height="278" alt="image" src="https://github.com/user-attachments/assets/acb71a5a-0b10-435e-92b3-cd1f13d6cb54" />
