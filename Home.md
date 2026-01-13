@@ -34,7 +34,7 @@ Voici le schéma représentant l'infrastructure analysée, avec son adressage IP
 <img width="948" height="505" alt="image" src="https://github.com/user-attachments/assets/e7e70e6a-1b5b-4413-b442-04144a7c3b03" />
 
 
---> on recoit un code erreur.
+--> on reçoit un code erreur.
 
 <img width="400" height="278" alt="image" src="https://github.com/user-attachments/assets/acb71a5a-0b10-435e-92b3-cd1f13d6cb54" />
 
@@ -48,12 +48,12 @@ Nous avons vérifié plusieurs points, étape par étape :
 
 <img width="433" height="242" alt="image" src="https://github.com/user-attachments/assets/940672ab-7614-4fc0-9a91-df7787c9a88e" />
 
---> ça fonctionne, on en conclue que la connectivité n'est pas le problème.
+--> ça fonctionne, on en conclut que la connectivité n'est pas le problème.
 
 <img width="379" height="142" alt="image" src="https://github.com/user-attachments/assets/e7927f31-8502-4381-bd2d-4e66ba374889" />
 
 ### 2. on vérifie que la résolution DNS est fonctionnelle:
---> commande: "ping WWW.woodytoys.lab" sur le poste Directeur
+--> commande: "ping www.woodytoys.lab" sur le poste Directeur
 
 <img width="396" height="287" alt="image" src="https://github.com/user-attachments/assets/b5ee9f7f-a991-4f16-8684-640349c0531a" />
 
@@ -68,14 +68,14 @@ Nous avons vérifié plusieurs points, étape par étape :
 
 --> cela fonctionne aussi.
 
-### 4. Sait on joindre www.woodytoys.lab?
+### 4. Sait-on joindre www.woodytoys.lab?
 --> commande: "nslookup www.woodytoys.lab" sur notre serveur WEB
 
 <img width="260" height="97" alt="image" src="https://github.com/user-attachments/assets/b84f0a01-f1af-4d72-903e-2f1f720f5e2c" />
 
---> le resolveur trouve bien www.woodytoys.lab.
+--> le résolveur trouve bien www.woodytoys.lab.
 
-### 5. Est ce que Apache écoute sur les bons ports?
+### 5. Est-ce que Apache écoute sur les bons ports?
 -->commande : "netstat -nltp" sur notre serveur WEB
 
 <img width="379" height="77" alt="image" src="https://github.com/user-attachments/assets/f6002bb8-5558-4a0c-aba0-e59738d24794" />
@@ -104,21 +104,21 @@ Nous avons vérifié plusieurs points, étape par étape :
 
 <img width="409" height="230" alt="image" src="https://github.com/user-attachments/assets/03cb33bc-5930-40a6-a8a6-7e64d90a94ba" />
 
--->  notre VirtualHost est bien configuré et grâce a netstat on sait que Apache écoute le bon port.
+-->  notre VirtualHost est bien configuré et grâce à netstat on sait que Apache écoute le bon port.
 
 ### 8. forcer l'accès au site www.woodytoys.lab
 --> on va essayer de forcer l'accès en indiquant directement le chemin vers la page HTML. On utilise cette fois la commande : "links http://www.woodytoys.lab/index.html" sur le poste directeur.
 
 <img width="403" height="287" alt="image" src="https://github.com/user-attachments/assets/29f6d2a7-fbd0-49c3-a417-09a5b0854dbb" />
 
---> ça fonctionne. on peut en déduire que c'est le chemin vers notre HTML qui est mal renseigné.
+--> ça fonctionne. On peut en déduire que c'est le chemin vers notre HTML qui est mal renseigné.
 
 ### 9. vérifions notre hypothèse en allant regarder la config de notre site.
 --> pour cela, on va se rendre dans le répertoire "/etc/apache2/sites-enabled" sur notre serveur WEB et y mettre la commande "nano www-woodytoys-lab.conf"
 
 <img width="398" height="287" alt="image" src="https://github.com/user-attachments/assets/1d397a36-32b5-4987-9076-ae1e763767ec" />
 
---> on remarque effectivement dans le "DirectoryIndex" que l'on cherche un fichier qui s'appel "home.html" alors que le fichier HTML de notre site est appelé "index.html" comme nous avons pu le voir plus haut.
+--> on remarque effectivement dans le "DirectoryIndex" que l'on cherche un fichier qui s'appelle "home.html" alors que le fichier HTML de notre site est appelé "index.html" comme nous avons pu le voir plus haut.
 
 ## 3. Identification et description du problème 
 
