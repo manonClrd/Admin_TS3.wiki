@@ -131,5 +131,8 @@ Grâce à tous nos tests, on a pu identifier le problème venant d'une mauvaise 
 
 <img width="836" height="611" alt="image" src="https://github.com/user-attachments/assets/b73995b6-b2cf-4017-8a20-a59156d3f227" />
 
+<img width="1850" height="912" alt="image" src="https://github.com/user-attachments/assets/af72b168-dbf9-42a8-9e8e-7382113324d5" />
+
+
 --> Cela fonctionne!
 
